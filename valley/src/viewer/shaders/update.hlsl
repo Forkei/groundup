@@ -51,8 +51,9 @@ void castShade(uint j : SV_DispatchThreadID) {
         uint code = (tau << 16) + ((x == 0 && y == 0) ? tree.y : 0);
         if (code) InterlockedAdd(shade[p.x + p.y * 4096], code);
     }
-} Texture2D<float4> potential : register(t5),
-                                soil : register(t6);
+}
+Texture2D<float4> potential : register(t5);
+Texture2D<float4> soil : register(t6);
 StructuredBuffer<uint> canopy : register(t7);
 RWTexture2D<float4> plants : register(u3);
 RWTexture2D<unorm float4> material : register(u4);

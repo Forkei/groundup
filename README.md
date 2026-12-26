@@ -2,10 +2,10 @@
 
 Landscapes computed from the ground up. No scanned elevation data, no photo textures, no game engine.
 
-- [`valley/`](valley): one valley, 4 × 4 km at 1 m, with a river, a forest, a storm, snow and thaw. C++ and HLSL, Direct3D 11. New.
+- [`valley/`](valley): one valley, 4 × 4 km at 1 m, with a river, a forest, a storm, snow and thaw. C++ and HLSL, Direct3D 11.
 - the rest of the repository: 100 × 100 km of mountains, seen from the air. C++ and CUDA.
 
-Both are works in progress. What is computed, what is a hand-set rule and what is still wrong is written below.
+Both are works in progress. What is still wrong is written below, and for the valley also what is a hand-set rule and not computed.
 
 ## The valley
 
@@ -68,6 +68,7 @@ The mountains below use no noise for their relief. The valley does. Read it as a
 - Close to the walls the rock pieces look like cut blocks. In some gullies the displayed ledges stick out as flat shards.
 - Inside the forest the light is flat and dark. All trees are one conifer shape.
 - Muddy water in the storm shows flat patches with hard edges where the reflection changes.
+- In winter the open water reads as flat grey sheets.
 - Away from view 4 the river banks are plainer.
 - The rock pieces cast shadows only on each other, made for one hour. They do not turn with the sun.
 - Between July and November the seasons are only faded into each other.
@@ -131,7 +132,7 @@ The build took 2 to 4 minutes here; most of that is one shader. The first run co
 | Left, Right | time of day |
 | Esc | quit |
 
-It can also draw to files, without a window. They land in `valley\work`:
+It can also draw to files, without a window. They land in `valley\work`. The last line writes the 48 second film as numbered .jpg files:
 
 ```
 valley\run.cmd still june.png view=4
