@@ -1,5 +1,5 @@
 @echo off
-rem Builds the valley: thirteen land steps, the viewer and the shaders, all into valley\bin.
+rem Builds the valley: the programs of the land steps, the viewer and the shaders, all into valley\bin.
 rem Needs Visual Studio 2022 (C++) and the Windows SDK. Run it from an "x64 Native Tools Command
 rem Prompt" or call vcvars64.bat first. CUDA is not used here.
 setlocal

@@ -1,4 +1,5 @@
 // Random numbers for the rock pieces and the gravel, the same as NumPy and Python give for a seed.
+// Both classes follow their code, see THIRD_PARTY.txt.
 #pragma once
 #include "common.h"
 #include <intrin.h>

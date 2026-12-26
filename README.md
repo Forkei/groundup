@@ -163,9 +163,10 @@ Optional settings: `WS_GAME=name.exe` stops a run while that program is open; `W
 
 ## License
 
-MIT, for the code, the data and the pictures. Small pieces by others:
+MIT, for the code, the data and the pictures. Small pieces are by others or follow their code:
 
 - the noise hash in `valley/src/viewer/shaders/common.hlsli` is Dave Hoskins' *Hash without Sine* (MIT, its notice is in the file);
+- the random numbers in `valley/src/random.h` follow NumPy, PCG, Python and the reference Mersenne Twister, and the contour lines in `valley/src/blocks.cpp` follow scikit-image (BSD, MIT and PSF licences, notices in `valley/THIRD_PARTY.txt`);
 - the integer hash constants are from Chris Wellons' *hash-prospector* (public domain), and `src/core/hash.h` uses SplitMix64 by Sebastiano Vigna (public domain);
-- the tone curve of the mountains in `src/column/draw.cuh` is Krzysztof Narkowicz's fit of the ACES film curve;
+- the tone curve of the mountains in `src/column/draw.cuh` is Krzysztof Narkowicz's fit of the ACES film curve, and the valley uses a curve of the same form with other constants;
 - the sky of the valley uses the air and ozone coefficients of Hillaire 2020.

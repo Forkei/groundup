@@ -66,6 +66,7 @@ template <class T> void gradient(const vector<T> &z, int w, int h, vector<T> &gx
 }
 
 // Lines where a field crosses a level, by marching squares. Points are (column, row).
+// Follows find_contours of scikit-image, see THIRD_PARTY.txt.
 using Point = array<double, 2>;
 vector<vector<Point>> contours(const vector<double> &z, int w, int h, double level) {
     using Line = deque<Point>;
