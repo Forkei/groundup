@@ -11,7 +11,7 @@ Both are works in progress. What is computed, what is a hand-set rule and what i
 
 [![The valley from bare ground to forest, storm, autumn, snow and thaw](docs/valley/film.gif)](docs/valley/film.mp4)
 
-*Drawn by the viewer in this repository, played at three times its speed. Click for the [48 second film](docs/valley/film.mp4) at 1280 × 720 (25 MB).*
+*Drawn by the viewer in this repository. This is the [48 second film](docs/valley/film.mp4) (1280 × 720, 25 MB) at three times its speed.*
 
 ![The forest in autumn, seen from above](docs/valley/autumn.jpg)
 *Autumn, forest year 100, from 300 m above the ground.*
@@ -23,11 +23,11 @@ Both are works in progress. What is computed, what is a hand-set rule and what i
 | ![The meadow and the eastern wall in June](docs/valley/meadow.jpg) | ![The upper valley under snow](docs/valley/winter.jpg) |
 | *June: rock pieces on the wall, a debris apron below* | *The upper valley, 28 February* |
 
-The land rises from 1,253 to 2,962 m. In year 100 there are 66,662 trees. The rock is 18.8 million triangles in video memory, nearly all in separate pieces: walls, fallen blocks, and a copy of the western wall beyond the square. The viewer draws the river for 0.68 m³/s in June and 6.1 m³/s at the height of the storm.
+The land rises from 1,253 to 2,962 m. In year 100 there are 66,662 trees. The rock is 18.8 million triangles in video memory, nearly all in separate pieces: walls, fallen blocks, and a copy of the western wall beyond the square. The river carries 0.65 m³/s of meltwater in June and about 6 m³/s at the height of the storm.
 
 ### How it works
 
-Thirteen steps run one after the other. Each solves one thing and writes files for the next. The main transfers of rock, water, snow and seeds keep a budget, and a step stops if it does not close. Two things are outside it: river incision carries its rock out of the map, and pits are filled so that water drains. The viewer reads the results.
+Thirteen steps run one after the other. Each solves one thing and writes files for the next. The main transfers of rock, water, snow and seeds keep a budget, and a step stops if it does not close. Three things are outside it: river incision carries its rock out of the map, pits are filled so that water drains, and the first soil is laid on top of the rock. The viewer reads the results.
 
 | step | what it does |
 |---|---|
@@ -45,23 +45,23 @@ Thirteen steps run one after the other. Each solves one thing and writes files f
 | `blocks` | Steep rock is cut along its beds and joints into closed meshes. Some pieces are placed on the aprons below, broken and bedded in by rule. |
 | `bank` | A tile of packed gravel, stone sizes from the speed of the stream, and ground water in the bank (steady Darcy flow). Manning bed stress against the critical Shields stress marks where the flood washes the bank. |
 
-The rock pieces and the gravel draw from PCG (O'Neill 2014) and the Mersenne Twister (Matsumoto & Nishimura 1998), with normals after Marsaglia & Tsang 2000. `random.h` implements them to give the same numbers as NumPy and Python. Everything else uses hashed noise.
+The rock pieces and the gravel draw from PCG (O'Neill 2014) and the Mersenne Twister (Matsumoto & Nishimura 1998), with normals after Marsaglia & Tsang 2000. Everything else uses hashed noise.
 
 ### Hand-set rules, not computed
 
 The mountains below use no noise for their relief. The valley does. Read it as a chain of solvers on a prescribed start, not as geology.
 
-- **The start.** The first surface in `uplift.cpp` is a formula, and the shape of the valley is already in it: floor, low scarps, sides, headwall and fault steps of up to 390 m, from 1,250 to 3,049 m. Rivers, ice, debris and rockfall then change the height by 43 m on average. The first 64 m grid is roughened with noise, and every doubling of resolution adds a little more, most in strong rock.
+- **The start.** The first surface in `uplift.cpp` is a formula, and the shape of the valley is already in it: floor, low scarps, sides, headwall and fault steps of up to 390 m, from 1,250 to 3,049 m. The finished land differs from that formula by 43 m on average, the added noise included. The first 64 m grid is roughened with noise, and every doubling of resolution adds a little more, most in strong rock.
 - **The rock.** Beds, folds, faults and joints are formulas with value noise (`rock.h`, `strata.inc`). In the cliff step five beds repeat every 376 m. The rock pieces have beds and joints of their own.
 - **Rates.** Erosion, ice and rockfall constants are chosen for the result. The ages are not calibrated against a real valley.
 - **The weather.** A made-up record of 210 days with a storm on two days in every seven. In the pictures the sun's declination is fixed at 10° north all year.
 - **The trees.** The plant step grows 5,321 trees. The viewer keeps those that still have ground to stand on after the rockfall, about 4,300, and adds the other 63,000 or so tree sites by a rule on soil, warmth, slope and distance to the stream. Then the crowns compete.
-- **The growth you see.** It is not the plant step's century. The viewer takes the final cover and the heights of the trees it keeps from it. The added trees get a height by rule, crowding lowers both, and a rule gives each tree a birth year, a death year and a growth curve. Near the eye the viewer also thins the grass or adds to it by rules on fines, scour and noise.
-- **The river.** It is solved once, for June. In other seasons and in the storm its depth and speed are scaled with Manning exponents to the discharge. It does not spread over its banks. The side channels that only run in the storm have a fixed width. Ripples, foam and silt are drawn by rule, and 0.08 m³/s of ground water is added to the melt.
+- **The growth you see.** It is not the plant step's century. The viewer takes the final cover and the heights of the trees it keeps from it. The added trees get a height by rule, crowding lowers both, and a rule gives each tree a birth year, a death year and a growth curve. When it draws the ground the viewer also thins the cover or adds to it by rules on fines, scour, rubble and noise.
+- **The river.** It is solved once, for June. In other seasons and in the storm its depth and speed are scaled with Manning exponents to the discharge. It does not spread over its banks. The side channels that only run in the storm have a fixed width. Ripples, foam and silt are drawn by rule, and a constant 0.08 m³/s of ground water keeps it alive in winter.
 - **The snow you see.** The snow step gives the amounts. Where rock shows through is also a rule on slope, ribs and noise. The drawn depth is capped at about half a metre on average, far less than the step computes in midwinter, and the drifts are shaped by rule.
-- **The order.** The stream and the plants run before the last rockfall and do not see it.
+- **The order.** The stream and the plants run before the last rockfall and do not see it. No step sees the ledges the viewer adds.
 - **Places picked by hand.** One western spur gets connected ledges instead of loose blocks. One eastern shoulder has a separate surface for close views, and the blocks below it are broken once more. Both are fixed coordinates in `blocks.cpp`. The detailed river bank is a square of 256 m around view 4.
-- **What only the viewer does.** Ledges of up to 17 m on bare rock, with no net volume. The stones on the bank and the slopes. Every fine texture, from noise. Which trees turn yellow, and when. Sky, clouds, haze and rain. The land west of the 4 km square, which is a sheared copy of its edge.
+- **What only the viewer does.** Ledges of up to 17 m on bare rock, with no net volume. The stones on the bank and the slopes. Every fine texture, from noise. Which trees turn yellow, and when. Sky, clouds, haze and rain. The land west of the 4 km square, which is a mirrored, sheared and lowered copy of its western strip.
 
 ### What is still wrong
 
@@ -163,4 +163,9 @@ Optional settings: `WS_GAME=name.exe` stops a run while that program is open; `W
 
 ## License
 
-MIT, for the code, the data and the pictures. There is no third-party code in the repository.
+MIT, for the code, the data and the pictures. Small pieces by others:
+
+- the noise hash in `valley/src/viewer/shaders/common.hlsli` is Dave Hoskins' *Hash without Sine* (MIT, its notice is in the file);
+- the integer hash constants are from Chris Wellons' *hash-prospector* (public domain), and `src/core/hash.h` uses SplitMix64 by Sebastiano Vigna (public domain);
+- the tone curve of the mountains in `src/column/draw.cuh` is Krzysztof Narkowicz's fit of the ACES film curve;
+- the sky of the valley uses the air and ozone coefficients of Hillaire 2020.

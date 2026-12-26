@@ -1,7 +1,8 @@
 // Sky, clouds, haze and the light that reaches the ground.
 #include "common.hlsli"
 
-// Optical coefficients per km. Exponential air and aerosol, triangular ozone.
+// Optical coefficients per km, air and ozone as in Hillaire (2020). Exponential air and aerosol,
+// triangular ozone.
 static const float3 Rair = float3(.005802, .013558, .0331);
 static const float3 Oair = float3(.000650, .001881, .000085);
 float aerosol() { return .023 + .076 * Clock.y; }

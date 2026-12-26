@@ -2,6 +2,7 @@
 #pragma once
 #include "common.h"
 
+// The mixing constants are from Chris Wellons' hash-prospector (public domain).
 inline float hash2(int x, int y) {
     uint h = uint(x) * 0x9e3779b9u + uint(y) * 0x85ebca6bu + 163;
     h ^= h >> 16;
