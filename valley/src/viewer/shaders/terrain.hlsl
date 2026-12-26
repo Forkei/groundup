@@ -721,7 +721,6 @@ float4 terrainPS(Vertex v) : SV_Target {
         col =
             lerp(bankColor,
                  shadeWater(p, ray, d, n, col, visibility, current, e, footprint, wake, obstruction), water);
-    float border = min(min(p.x, p.y), min(4096 - p.x, 4096 - p.y));
     col = aerial(col, p, ray, d);
     // Keep the solved crest opaque all the way to its silhouette.
     return float4(display(col), 1);

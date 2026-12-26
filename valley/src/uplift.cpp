@@ -1,4 +1,4 @@
-// Step 1. A faulted, layered block is uplifted and cut by rivers, from 64 m cells down to 1 m.
+// Step 1. A layered, faulted starting surface is cut by rivers, from 64 m cells down to 1 m.
 #include "terrain.h"
 
 // The starting surface: a valley with a scarp on both sides.

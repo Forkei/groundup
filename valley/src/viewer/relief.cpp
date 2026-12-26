@@ -96,7 +96,7 @@ FaceCut cutFace(float x, float y, float h, float grade, float weak, float soil, 
 void breakFaces(vector<float> &z, const vector<uint> &ground, const vector<uint> &cover,
                 const vector<uint> &water) {
     vector<FaceCut> cut(z.size());
-    double area = 0, volume = 0;
+    double area = 0;
     for (int y = 1; y < SIDE - 1; y++) {
         for (int x = 1; x < SIDE - 1; x++) {
             int i = x + y * SIDE;
@@ -154,12 +154,11 @@ void breakFaces(vector<float> &z, const vector<uint> &ground, const vector<uint>
                 cut[i].weight *= fade;
             }
             area += cut[i].weight;
-            volume += cut[i].amount;
         }
     }
     // Relax steep discontinuities in the combined surface, not just
     // displacement. Preserve thinly covered rock near deposit margins.
-    volume = 0;
+    double volume = 0;
     vector<FaceCut> row0(SIDE), row1(SIDE);
     for (int y = 1; y < SIDE - 1; y++) {
         for (int x = 1; x < SIDE - 1; x++) {

@@ -123,7 +123,6 @@ float3 skyLayer(float3 ray, float spread) {
     return lerp(mistLight, L, exp(-tauMist));
 }
 
-float3 sky(float3 ray) { return skyLayer(ray, 0); }
 // In-valley extinction and airlight.
 float3 aerial(float3 col, float3 p, float3 ray, float d) {
     float h = .0005 * (Eye.z + p.z);

@@ -74,7 +74,6 @@ vector<Site> readSites(vector<float> &base) {
 
 int main() try {
     double start = now();
-    vector<uint8_t> ages(COUNT), dead(COUNT), decay(COUNT);
     vector<float> base(COUNT), shade(COUNT);
     vector<Site> site = readSites(base);
     vector<Mix> live(COUNT), seed(COUNT);
@@ -136,7 +135,6 @@ int main() try {
             float light = s.light / (1 + shade[i]), ground = light / (1 + .18f * a[3]);
             float waterFit = unit((s.wet - .18f) * 1.9f);
             float fit = s.root * waterFit * unit((s.warm - .36f) * 2) * light;
-            if (dead[i] && ++decay[i] > 35) dead[i] = decay[i] = 0;
             // One candidate stem in each 4 m square, at a random place inside it.
             constexpr int spacing = 4;
             int X = i % n, Y = i / n;
@@ -156,19 +154,11 @@ int main() try {
                     }
             float supply = .014f * plume + 3.f * seed[i][3];
             if (a[3] > 0) {
-                if (draw(key) < .009f + .22f * unit(1 - fit * 7)) {
-                    if (a[3] >= 1) {
-                        dead[i] = uint8_t(round(a[3] * 255 / 18));
-                        decay[i] = 0;
-                    }
-                    ages[i] = 0;
+                if (draw(key) < .009f + .22f * unit(1 - fit * 7))
                     a[3] = 0;
-                } else {
-                    ages[i]++;
+                else
                     a[3] += .58f * fit * (1 - a[3] / 18);
-                }
             } else if (candidate && year > 8 && fit > .14f && draw(key) < supply * fit * (1 - .8f * a[2])) {
-                ages[i] = 1;
                 a[3] = .16f;
             }
             float viable = s.root * (.3f + .7f * s.warm);
@@ -208,7 +198,7 @@ int main() try {
         }
     }
 
-    // Ground cover as 4 m means, only where there is any, then one record per stem.
+    // Ground cover as 4 m means, only where there is any, then the place and height of each tree.
     vector<uint8_t> mask(COUNT / 128), cover;
     auto byte = [&](int i, int k) { return int(lroundf(live[i][k] * (k == 3 ? 255.f / 18 : 255.f))); };
     for (int y = 0; y < n; y += 4)
@@ -225,16 +215,15 @@ int main() try {
     out.write("TREE", 4);
     out.put(mask);
     out.put(cover);
-    int standing = 0, fallen = 0;
+    int trees = 0;
     for (int i = 0; i < COUNT; i++)
-        if (ages[i] || dead[i]) {
+        if (live[i][3] > 0) {
             out.put(i);
-            for (int v : {byte(i, 3), int(ages[i]), int(dead[i]), int(decay[i])}) out.put(uint8_t(v));
-            standing += live[i][3] > 0;
-            fallen += dead[i] != 0;
+            out.put(uint8_t(byte(i, 3)));
+            trees++;
         }
     out.finish();
-    cout << "live trees " << standing << ", dead stems " << fallen << endl;
+    cout << "live trees " << trees << endl;
     return 0;
 } catch (exception &e) {
     cerr << e.what() << endl;

@@ -341,7 +341,7 @@ float3 shadeWater(float3 p, float3 ray, float d, float3 n, float3 col, float vis
     float streamers = noise(eddy + float2(.37, -.61) * Clock.x + noise(eddy * .36 + Clock.x * .13));
     float froth = lerp(flecks, .32, smoothstep(.012, .045, footprint)) * smoothstep(.14, .66, streamers);
     float3 white = lightTerrain(surface, float3(0, 0, 1), float3(.65, .72, .74), 1);
-    river = lerp(river, white, saturate(aeration * froth + .62 * ring));
+    river = lerp(river, white, saturate(aeration * froth + .25 * ring));
     river *= lerp(float3(.52, .66, .76), 1, smoothstep(.31, .9, Flags.z));
     // Extra optical path through disturbed, deeper water.
     river = lerp(river, backscatter, .24 * (1 - fresnel) * smoothstep(.04, .23, opticalDepth));

@@ -1,5 +1,5 @@
 // The forest: the solved trees, seedlings that fill suitable ground, crowding, and a birth and
-// death year for each stem.
+// death year for each stem. These years are a rule. Only the final heights come from the plant step.
 #pragma once
 #include "../rock.h"
 
@@ -54,7 +54,7 @@ inline vector<float> crownTable() {
 
 inline float arrival(uint cell) { return hash2(int(cell % SIDE) + 3191, int(cell / SIDE) - 7129); }
 
-// What plants.bin holds: ground cover in 4 m squares and one record per stem.
+// What plants.bin holds: ground cover in 4 m squares and the place and height of each tree.
 struct Plants {
     static constexpr int M = SIDE / 4;
     vector<array<uint8_t, 3>> cover; // moss, grass, shrub
@@ -69,15 +69,12 @@ struct Plants {
         require(f && !memcmp(tag, "TREE", 4), "cannot read plants.bin");
         for (int i = 0; i < M * M; i++)
             if (mask[i / 8] & (1 << (i % 8))) f.read((char *)cover[i].data(), 3);
-        struct Stem {
-            uint cell;
-            uint8_t height, age, deadHeight, decay;
-        } stem;
-        while (f.read((char *)&stem, sizeof stem))
-            if (stem.height) {
-                cells.push_back(stem.cell);
-                heights.push_back(stem.height);
-            }
+        uint cell;
+        uint8_t height;
+        while (f.read((char *)&cell, 4).read((char *)&height, 1)) {
+            cells.push_back(cell);
+            heights.push_back(height);
+        }
         require(!cells.empty(), "no trees in plants.bin");
     }
     // Smooth cover at 1 m, one byte per kind.

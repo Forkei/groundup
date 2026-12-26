@@ -1,5 +1,4 @@
-// Random numbers for the stone steps. The rock pieces were first laid out with NumPy and Python,
-// so these two generators follow theirs exactly and give the same stones.
+// Random numbers for the rock pieces and the gravel, the same as NumPy and Python give for a seed.
 #pragma once
 #include "common.h"
 #include <intrin.h>
